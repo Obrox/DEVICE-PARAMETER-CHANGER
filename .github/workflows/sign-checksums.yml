@@ -32,7 +32,7 @@ jobs:
             exit 1
           }
           test -s SHA256SUMS.txt
-          grep -Eq '^[0-9a-f]{64}[[:space:]]+ssaid-changer\.zip$' SHA256SUMS.txt
+          grep -Eq '^[0-9a-f]{64}[[:space:]]+ssaid-changer-v1\.0\.zip$' SHA256SUMS.txt
           grep -Eq '^[0-9a-f]{64}[[:space:]]+Defence\.sh$' SHA256SUMS.txt
 
       - name: Install Cosign
