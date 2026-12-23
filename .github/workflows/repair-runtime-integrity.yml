@@ -1,0 +1,81 @@
+name: Repair runtime integrity manifest
+
+on:
+  workflow_dispatch:
+    inputs:
+      release_tag:
+        description: Existing release tag
+        required: true
+        default: v1.0
+
+permissions:
+  contents: write
+
+jobs:
+  repair:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Download current release assets
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p work
+          gh release download "${{ inputs.release_tag }}" \
+            --repo "${{ github.repository }}" \
+            --pattern "ssaid-changer-v1.0.zip" \
+            --pattern "Defence.sh" \
+            --dir work
+
+      - name: Remove installer-only file from runtime manifest
+        run: |
+          set -eu
+          ZIP="work/ssaid-changer-v1.0.zip"
+          mkdir -p work/unpacked
+          unzip -q "$ZIP" -d work/unpacked
+
+          MANIFEST="$(find work/unpacked -type f -name integrity.sha256 -print -quit)"
+          if [ -z "$MANIFEST" ]; then
+            echo "::error::integrity.sha256 was not found in the release ZIP"
+            exit 1
+          fi
+
+          if ! grep -qE '(^|[[:space:]])\./?customize\.sh([[:space:]]|$)' "$MANIFEST"; then
+            echo "::error::Expected customize.sh entry was not found; refusing to change the release"
+            exit 1
+          fi
+
+          awk '!($NF ~ /(^|\/)customize\.sh$/)' "$MANIFEST" > "$MANIFEST.tmp"
+          mv "$MANIFEST.tmp" "$MANIFEST"
+
+          if grep -qE '(^|[[:space:]])\./?customize\.sh([[:space:]]|$)' "$MANIFEST"; then
+            echo "::error::customize.sh entry remains in integrity manifest"
+            exit 1
+          fi
+
+          chmod 0644 "$MANIFEST"
+          (cd work/unpacked && zip -qr ../ssaid-changer-v1.0.zip .)
+
+      - name: Rebuild SHA-256 release manifest
+        run: |
+          set -eu
+          {
+            echo "# SHA-256 checksums for SSAID Changer release assets"
+            echo
+            sha256sum work/ssaid-changer-v1.0.zip work/Defence.sh
+          } > work/SHA256SUMS.txt
+
+      - name: Replace release ZIP and checksum manifest
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release upload "${{ inputs.release_tag }}" \
+            work/ssaid-changer-v1.0.zip work/SHA256SUMS.txt \
+            --repo "${{ github.repository }}" --clobber
+
+      - name: Report new ZIP digest
+        run: |
+          sha256sum work/ssaid-changer-v1.0.zip
+          echo "The checksum manifest has been refreshed. Run the existing Sign release checksums workflow next to create a new Sigstore bundle."
