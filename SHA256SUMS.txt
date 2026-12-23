@@ -1,4 +1,4 @@
-SHA256 checksums for SSAID Changer v1.0 release assets
+# SHA-256 checksums for SSAID Changer v1.0 release assets
 
 2a8686dbee54096db2b6d119d597d3cb022f48ce0d41ceaa4b8fd5cb9b9a7c27  ssaid-changer.zip
 1b85ea3f74a896853c81224b7b6b6ab70fd69ebb2fbf834b1c2fa8151fd8fed2  Defence.sh
