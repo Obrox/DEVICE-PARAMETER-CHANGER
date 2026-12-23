@@ -1,7 +1,6 @@
-
 {
   "version": "v1.0",
   "versionCode": 1010000,
-  "zipUrl": "https://github.com/Obrox/SSAID-CHANGER/releases/download/v1.0/ssaid-changer.zip",
-  "changelog": "Initial release by OBROX"
+  "zipUrl": "https://github.com/Obrox/SSAID-CHANGER/releases/download/v1.0/ssaid-changer-v1.0.zip",
+  "changelog": "Integrity verification added by OBROX"
 }
