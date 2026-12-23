@@ -1,0 +1,55 @@
+name: Sign release checksums
+
+on:
+  workflow_dispatch:
+    inputs:
+      release_tag:
+        description: Existing GitHub release tag to attach the signed checksum files to
+        required: true
+        type: string
+
+permissions:
+  contents: write
+  id-token: write
+
+jobs:
+  sign:
+    name: Sign SHA-256 manifest
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the default branch
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Validate release tag and manifest
+        env:
+          RELEASE_TAG: ${{ inputs.release_tag }}
+        run: |
+          set -euo pipefail
+          [[ "$RELEASE_TAG" =~ ^[A-Za-z0-9._-]+$ ]] || {
+            echo "Invalid release tag format" >&2
+            exit 1
+          }
+          test -s SHA256SUMS.txt
+          grep -Eq '^[0-9a-f]{64}[[:space:]]+ssaid-changer\.zip$' SHA256SUMS.txt
+          grep -Eq '^[0-9a-f]{64}[[:space:]]+Defence\.sh$' SHA256SUMS.txt
+
+      - name: Install Cosign
+        uses: sigstore/cosign-installer@v3
+
+      - name: Create keyless Sigstore signature bundle
+        run: |
+          set -euo pipefail
+          cosign sign-blob --yes SHA256SUMS.txt \
+            --bundle SHA256SUMS.txt.sigstore.json
+
+      - name: Attach manifest and signature to the existing release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ inputs.release_tag }}
+          files: |
+            SHA256SUMS.txt
+            SHA256SUMS.txt.sigstore.json
+          overwrite_files: true
+          fail_on_unmatched_files: true
