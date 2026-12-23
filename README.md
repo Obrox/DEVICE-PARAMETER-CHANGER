@@ -24,6 +24,32 @@ Download the module ZIP from the [Releases page](https://github.com/Obrox/SSAID-
 
 `Defence.sh` is a separate optional download and is not included in the module ZIP.
 
+## Verify release files
+
+The release includes a SHA-256 checksum manifest and a Sigstore signature bundle. Verify the signature **before** trusting the checksum file, then verify the downloaded release files against that manifest.
+
+Download these files from the same GitHub release into one folder:
+
+- `ssaid-changer.zip`
+- `Defence.sh`
+- `SHA256SUMS.txt`
+- `SHA256SUMS.txt.sigstore.json`
+
+On a computer or supported Linux environment with Cosign and `sha256sum` installed, run:
+
+```bash
+cosign verify-blob SHA256SUMS.txt \
+  --bundle SHA256SUMS.txt.sigstore.json \
+  --certificate-identity-regexp '^https://github.com/Obrox/SSAID-CHANGER/.github/workflows/sign-checksums.yml@refs/heads/main$' \
+  --certificate-oidc-issuer 'https://token.actions.githubusercontent.com'
+
+sha256sum -c SHA256SUMS.txt
+```
+
+The first command verifies that the manifest was signed by the expected GitHub Actions workflow identity. The second checks that the downloaded ZIP and script match the signed manifest. Do not install the files if either command reports a verification failure.
+
+Signature verification requires Cosign; checksum verification alone does not prove who published the manifest.
+
 ## Installation
 
 1. Download the module ZIP.
