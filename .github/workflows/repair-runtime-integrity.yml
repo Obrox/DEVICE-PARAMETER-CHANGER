@@ -42,15 +42,32 @@ jobs:
             exit 1
           fi
 
-          if ! grep -qE '(^|[[:space:]])\./?customize\.sh([[:space:]]|$)' "$MANIFEST"; then
-            echo "::error::Expected customize.sh entry was not found; refusing to change the release"
+          # Match the filename field by basename; tolerate paths and CRLF endings.
+          awk '
+            {
+              name = $NF
+              sub(/\r$/, "", name)
+              count = split(name, parts, "/")
+              if (parts[count] == "customize.sh") {
+                removed++
+                next
+              }
+              print
+            }
+            END {
+              if (removed == 0) {
+                print "::error::No customize.sh entry found. Manifest contents follow:" > "/dev/stderr"
+                exit 42
+              }
+            }
+          ' "$MANIFEST" > "$MANIFEST.tmp" || {
+            cat "$MANIFEST" >&2
+            rm -f "$MANIFEST.tmp"
             exit 1
-          fi
-
-          awk '!($NF ~ /(^|\/)customize\.sh$/)' "$MANIFEST" > "$MANIFEST.tmp"
+          }
           mv "$MANIFEST.tmp" "$MANIFEST"
 
-          if grep -qE '(^|[[:space:]])\./?customize\.sh([[:space:]]|$)' "$MANIFEST"; then
+          if awk '{ name=$NF; sub(/\r$/, "", name); n=split(name,p,"/"); if (p[n]=="customize.sh") found=1 } END { exit !found }' "$MANIFEST"; then
             echo "::error::customize.sh entry remains in integrity manifest"
             exit 1
           fi
