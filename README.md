@@ -30,7 +30,7 @@ The release includes a SHA-256 checksum manifest and a Sigstore signature bundle
 
 Download these files from the same GitHub release into one folder:
 
-- `ssaid-changer.zip`
+- `ssaid-changer-v1.0.zip`
 - `Defence.sh`
 - `SHA256SUMS.txt`
 - `SHA256SUMS.txt.sigstore.json`
