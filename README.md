@@ -1,6 +1,6 @@
 # SSAID Changer
 
-A simple Android root module by **OBROX** for rotating the SSAID of selected apps. You can let it run automatically or rotate manually when needed.
+A simple Android root module for rotating the SSAID of selected apps. You can let it run automatically or rotate manually when needed.
 
 ## Features
 
