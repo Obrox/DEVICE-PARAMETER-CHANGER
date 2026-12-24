@@ -145,7 +145,7 @@ Uninstalling the module does not necessarily restore earlier system or app setti
 
 Changing device or app identifiers can affect sign-in sessions, app data, device recognition and service functionality. It may also conflict with app, platform or service policies.
 
-Use this module only on devices and apps you are authorised to manage. Back up important data before testing.
+
 
 
 ## Disclaimer
