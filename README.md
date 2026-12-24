@@ -147,6 +147,15 @@ Changing device or app identifiers can affect sign-in sessions, app data, device
 
 Use this module only on devices and apps you are authorised to manage. Back up important data before testing.
 
+
+## Disclaimer
+
+Device Parameter Changer is provided for **educational, research and legitimate device-administration purposes only**. The project does not encourage or endorse unauthorised access, identity misuse, fraud, evasion of bans or restrictions, circumvention of security controls, or violation of any application, platform or service terms.
+
+You are solely responsible for how you use, modify and distribute this software. Use it only on devices and applications you own or are explicitly authorised to manage, and comply with all applicable laws, regulations and third-party terms. The authors and contributors are not responsible for misuse, damage, data loss, account restrictions or other consequences arising from use of the project.
+
+This disclaimer describes the project's intended use; it does **not** grant permission for unlawful activity or guarantee immunity from legal claims or liability.
+
 ---
 
 <p align="center">
