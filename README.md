@@ -36,9 +36,6 @@ The available controls depend on the installed build. Review the release notes b
 | **WebUI** | Module status, configuration and available manual actions. |
 | **Daemon** | v1.2.0 includes improvements to daemon scheduling and status handling. |
 
-> **Build-specific note:** Scheduled-operation and soft-reboot settings are build-dependent. Their configuration in the v1.2.0 review archive is still under review; do not assume these options are fully available or enabled.
-
-The maintainer reports successful SSAID, serial-number and Wi-Fi MAC testing on one device. This is a device-specific test report, not a guarantee of compatibility across devices or Android versions.
 
 ## Compatibility
 
