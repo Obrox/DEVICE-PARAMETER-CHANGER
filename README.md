@@ -150,11 +150,9 @@ Use this module only on devices and apps you are authorised to manage. Back up i
 
 ## Disclaimer
 
-Device Parameter Changer is provided for **educational, research and legitimate device-administration purposes only**. The project does not encourage or endorse unauthorised access, identity misuse, fraud, evasion of bans or restrictions, circumvention of security controls, or violation of any application, platform or service terms.
+Device Parameter Changer is intended for educational, research and legitimate device-administration purposes only. Do not use it for fraud, identity misuse, unauthorised access, evading bans or restrictions, or violating applicable laws or service terms.
 
-You are solely responsible for how you use, modify and distribute this software. Use it only on devices and applications you own or are explicitly authorised to manage, and comply with all applicable laws, regulations and third-party terms. The authors and contributors are not responsible for misuse, damage, data loss, account restrictions or other consequences arising from use of the project.
-
-This disclaimer describes the project's intended use; it does **not** grant permission for unlawful activity or guarantee immunity from legal claims or liability.
+You are responsible for how you use and distribute this software. Use it only on devices you own or are authorised to manage. The authors and contributors accept no responsibility for misuse or resulting damage, data loss or account restrictions.
 
 ---
 
