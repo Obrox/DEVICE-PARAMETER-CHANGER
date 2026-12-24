@@ -1,14 +1,17 @@
 # Device Parameter Changer
 
-An Android root module for managing selected per-app SSAID settings through a WebUI. It includes manual actions and configurable scheduled operation.
+An Android root module for managing selected per-app SSAID settings and other device-parameter options through a WebUI. Available features depend on the installed build.
 
 ## Features
 
-- Scheduled operation with a configurable interval.
-- Manual **Rotate now** action.
-- Add or remove apps from the target list.
-- Optional Android framework restart after scheduled changes.
-- Module status and recent activity in the WebUI.
+- Per-app SSAID selection and manual controls.
+- Serial-number configuration component in the v1.2.0 review build.
+- Wi-Fi MAC randomizer and custom-MAC configuration described in the v1.2.0 changelog.
+- WebUI status, configuration and available manual actions.
+
+The maintainer reports that serial-number, SSAID and Wi-Fi MAC changes were tested successfully on one device. This is a device-specific test report, not a guarantee of compatibility across devices or Android versions.
+
+Scheduled-operation and soft-reboot settings are build-dependent. Their configuration in the v1.2.0 review archive is still under review; do not assume these options are fully available or enabled.
 
 ## Requirements
 
@@ -20,9 +23,9 @@ The installer can identify KernelSU, APatch and Magisk. However, the current Web
 
 ## Download
 
-Download the module ZIP from the [Releases page](https://github.com/Obrox/DEVICE-PARAMETER-CHANGER/releases).
+Download published module ZIPs from the [Releases page](https://github.com/Obrox/DEVICE-PARAMETER-CHANGER/releases).
 
-`Defence.sh` is a separate optional download and is not included in the module ZIP. Review any separately distributed helper script before running it with root permission.
+`Defence.sh` is a separate optional download and is not included in the v1.2.0 review ZIP. Review any separately distributed helper script before running it with root permission.
 
 ## Verify release files
 
@@ -56,7 +59,7 @@ Signature verification requires Cosign; checksum verification alone does not pro
 
 ## Installation
 
-1. Download the module ZIP from the appropriate release.
+1. Download a published module ZIP from the appropriate release.
 2. Open KernelSU or APatch and install the ZIP as a module.
 3. Reboot if your root manager asks you to.
 4. Open the module's WebUI.
@@ -65,9 +68,8 @@ Signature verification requires Cosign; checksum verification alone does not pro
 
 1. Open the app you intend to manage at least once.
 2. Open Device Parameter Changer's WebUI.
-3. Select an installed app and add it to the target list.
-4. Review the available settings.
-5. Save your settings.
+3. Review the available settings for your installed build.
+4. Save your settings.
 
 **No app is preselected by default.** Choose only apps and devices you are authorised to manage.
 
