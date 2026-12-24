@@ -1,39 +1,102 @@
 # Device Parameter Changer
 
-An Android root module for managing selected per-app SSAID settings and other device-parameter options through a WebUI. Available features depend on the installed build.
+<p align="center">
+  <strong>Android root module · Device-parameter management · Integrated WebUI</strong>
+  <br />
+  Configure supported app and device parameters from a simple web interface.
+  <br /><br />
+  <a href="https://github.com/Obrox/DEVICE-PARAMETER-CHANGER/releases"><img src="https://img.shields.io/github/v/release/Obrox/DEVICE-PARAMETER-CHANGER?display_name=tag&style=for-the-badge" alt="Latest release" /></a>
+  <a href="https://github.com/Obrox/DEVICE-PARAMETER-CHANGER"><img src="https://img.shields.io/badge/platform-Android-3DDC84?style=for-the-badge&logo=android&logoColor=white" alt="Android" /></a>
+  <a href="https://github.com/Obrox/DEVICE-PARAMETER-CHANGER"><img src="https://img.shields.io/badge/root-KernelSU%20%7C%20APatch-blue?style=for-the-badge" alt="KernelSU and APatch" /></a>
+</p>
+
+<p align="center">
+  <a href="#features">Features</a> ·
+  <a href="#compatibility">Compatibility</a> ·
+  <a href="#installation">Installation</a> ·
+  <a href="#webui-preview">WebUI preview</a> ·
+  <a href="#verification">Verification</a>
+</p>
+
+---
+
+## Overview
+
+**Device Parameter Changer (DPC)** is an Android root module for managing selected per-app SSAID settings and other device-parameter options through an integrated WebUI.
+
+The available controls depend on the installed build. Review the release notes before installing so you know which options are included in that version.
 
 ## Features
 
-- Per-app SSAID selection and manual controls.
-- Serial-number configuration component in the v1.2.0 review build.
-- Wi-Fi MAC randomizer and custom-MAC configuration described in the v1.2.0 changelog.
-- WebUI status, configuration and available manual actions.
+| Component | Description |
+|---|---|
+| **Per-app SSAID** | App-specific selection and manual controls. |
+| **Device serial** | Serial-number configuration component in the v1.2.0 build. |
+| **Wi-Fi MAC** | MAC randomizer and custom-MAC configuration described in the v1.2.0 changelog. |
+| **WebUI** | Module status, configuration and available manual actions. |
+| **Daemon** | v1.2.0 includes improvements to daemon scheduling and status handling. |
 
-The maintainer reports that serial-number, SSAID and Wi-Fi MAC changes were tested successfully on one device. This is a device-specific test report, not a guarantee of compatibility across devices or Android versions.
+> **Build-specific note:** Scheduled-operation and soft-reboot settings are build-dependent. Their configuration in the v1.2.0 review archive is still under review; do not assume these options are fully available or enabled.
 
-Scheduled-operation and soft-reboot settings are build-dependent. Their configuration in the v1.2.0 review archive is still under review; do not assume these options are fully available or enabled.
+The maintainer reports successful SSAID, serial-number and Wi-Fi MAC testing on one device. This is a device-specific test report, not a guarantee of compatibility across devices or Android versions.
 
-## Requirements
+## Compatibility
 
-- Android device with root access.
-- KernelSU or APatch for the current WebUI.
-- The app you want to manage must have been opened at least once.
+| Requirement | Support |
+|---|---|
+| Android | Android device with root access |
+| KernelSU | Supported |
+| APatch | Supported when its WebUI implementation is compatible with the required KernelSU interface |
+| Magisk | **Current WebUI not supported** |
 
-The installer can identify KernelSU, APatch and Magisk. However, the current WebUI relies on the KernelSU `ksu.exec` interface, which is supported by KernelSU and compatible APatch WebUI implementations. Magisk does not provide this same interface, so the WebUI is not supported on Magisk.
+The installer can identify KernelSU, APatch and Magisk. The current WebUI relies on the KernelSU `ksu.exec` interface. Magisk does not provide this same interface, so the current WebUI is not supported on Magisk.
+
+**Before you begin:** The app you want to manage must have been opened at least once.
 
 ## Download
 
-Download published module ZIPs from the [Releases page](https://github.com/Obrox/DEVICE-PARAMETER-CHANGER/releases).
+<p align="center">
+  <a href="https://github.com/Obrox/DEVICE-PARAMETER-CHANGER/releases"><img src="https://img.shields.io/badge/Download-Releases-2ea44f?style=for-the-badge&logo=github" alt="Download from GitHub Releases" /></a>
+</p>
 
-`Defence.sh` is a separate optional download and is not included in the v1.2.0 review ZIP. Review any separately distributed helper script before running it with root permission.
+Get the module ZIP from the **[GitHub Releases page](https://github.com/Obrox/DEVICE-PARAMETER-CHANGER/releases)**. Always choose the release you intend to install and read its changelog.
 
-## Verify release files
+**Note:** `Defence.sh` is a separate optional download and is not included in the v1.2.0 review ZIP. Review any separately distributed helper script before running it with root permission.
 
-Release assets may include a SHA-256 checksum manifest and a Sigstore signature bundle. Verify the signature **before** trusting the checksum file, then verify the downloaded release files against that manifest.
+## Installation
+
+1. Download the module ZIP from the appropriate release.
+2. Open KernelSU or a compatible APatch environment.
+3. Install the ZIP as a module.
+4. Reboot if your root manager asks you to.
+5. Open the Device Parameter Changer WebUI.
+
+## Getting started
+
+1. Open the app you intend to manage at least once.
+2. Launch Device Parameter Changer's WebUI.
+3. Review the controls available in your installed build.
+4. Configure and save the settings you need.
+
+**No app is preselected by default.** Choose only apps and devices you are authorised to manage.
+
+## WebUI preview
+
+<p align="center">
+  <img src="webui-v1.2.0.jpg" alt="Device Parameter Changer v1.2.0 WebUI screenshot" width="800" />
+</p>
+
+<p align="center"><sub>Device Parameter Changer · v1.2.0 WebUI</sub></p>
+
+## Verification
+
+Release assets may include a SHA-256 checksum manifest and a Sigstore signature bundle. When a signature bundle is provided, verify the signature **before** trusting the checksum manifest, then verify the downloaded files against that manifest.
 
 ### Historical v1.0 release
 
-The v1.0 signature was created before the repository was renamed. Its signing identity therefore contains the former repository path. To verify the original v1.0 release, download these files from the [v1.0 release](https://github.com/Obrox/DEVICE-PARAMETER-CHANGER/releases/tag/v1.0) into one folder:
+The v1.0 signature was created before the repository was renamed. Its signing identity therefore contains the former repository path.
+
+To verify the original v1.0 release, download these files from the **[v1.0 release](https://github.com/Obrox/DEVICE-PARAMETER-CHANGER/releases/tag/v1.0)** into one folder:
 
 - `ssaid-changer-v1.0.zip`
 - `Defence.sh`
@@ -53,57 +116,45 @@ sha256sum -c SHA256SUMS.txt
 
 The former repository path in the identity check is intentional: it matches the identity recorded in the historical v1.0 signature. Do not change it when verifying that original signature.
 
-For future releases, use the signing identity and verification instructions published for that specific release. Do not assume that the historical v1.0 identity applies to later releases.
+For later releases, follow the signing identity and verification instructions published for that specific release. Do not assume that the historical v1.0 identity applies to later releases.
 
-Signature verification requires Cosign; checksum verification alone does not prove who published the manifest. Do not install files if signature or checksum verification fails.
-
-## Installation
-
-1. Download a published module ZIP from the appropriate release.
-2. Open KernelSU or APatch and install the ZIP as a module.
-3. Reboot if your root manager asks you to.
-4. Open the module's WebUI.
-
-## Getting started
-
-1. Open the app you intend to manage at least once.
-2. Open Device Parameter Changer's WebUI.
-3. Review the available settings for your installed build.
-4. Save your settings.
-
-**No app is preselected by default.** Choose only apps and devices you are authorised to manage.
-
-## Settings
-
-The available settings depend on the installed module build. Check the WebUI and the changelog for the exact options supported by that release; do not assume settings described for one version exist in another.
-
-## WebUI
-
-The WebUI provides module status, configuration and available manual actions. The current WebUI requires the KernelSU API or a compatible APatch WebUI implementation. Magisk is not supported by this WebUI.
-
-### Screenshot — v1.2.0
-
-![Device Parameter Changer v1.2.0 WebUI](webui-v1.2.0.jpg)
+Signature verification requires Cosign. Checksum verification alone does not prove who published the manifest. Do not install files if signature or checksum verification fails.
 
 ## Troubleshooting
 
-**The WebUI is not working**
-- Confirm that the installed root manager supports the required KernelSU WebUI API.
-- The current WebUI is not supported on Magisk.
-- Check the module log for errors.
+<details>
+  <summary><strong>The WebUI does not open</strong></summary>
 
-**A setting does not appear**
-- Confirm that you installed the intended release.
-- Review that release's changelog and documentation; options can differ between versions.
+  - Confirm that your root manager supports the required KernelSU WebUI API.
+  - The current WebUI is not supported on Magisk.
+  - Check the module log for errors.
+</details>
 
-## Uninstall
+<details>
+  <summary><strong>A setting is missing</strong></summary>
 
-Remove the module through your root manager and reboot if requested. Uninstalling the module does not necessarily restore earlier system or app settings. Back up important data before making changes.
+  - Confirm that you installed the intended release.
+  - Review that release's changelog and documentation.
+  - Available options can differ between module builds.
+</details>
 
-## Important note
+## Uninstallation
 
-Changing device or app identifiers can affect sign-in sessions, app data, device recognition and service functionality. It may also conflict with app, platform or service policies. Use the module only on devices and apps you are authorised to manage. Back up important data before testing.
+Remove the module through your root manager and reboot if requested.
+
+Uninstalling the module does not necessarily restore earlier system or app settings. Back up important data before making changes.
+
+## Important information
+
+Changing device or app identifiers can affect sign-in sessions, app data, device recognition and service functionality. It may also conflict with app, platform or service policies.
+
+Use this module only on devices and apps you are authorised to manage. Back up important data before testing.
 
 ---
 
-**OBROX** · [GitHub Repository](https://github.com/Obrox/DEVICE-PARAMETER-CHANGER) · [Releases](https://github.com/Obrox/DEVICE-PARAMETER-CHANGER/releases)
+<p align="center">
+  <strong>OBROX</strong>
+  <br />
+  <a href="https://github.com/Obrox/DEVICE-PARAMETER-CHANGER">Repository</a> ·
+  <a href="https://github.com/Obrox/DEVICE-PARAMETER-CHANGER/releases">Releases</a>
+</p>
