@@ -81,6 +81,10 @@ The available settings depend on the installed module build. Check the WebUI and
 
 The WebUI provides module status, configuration and available manual actions. The current WebUI requires the KernelSU API or a compatible APatch WebUI implementation. Magisk is not supported by this WebUI.
 
+### Screenshot — v1.2.0
+
+![Device Parameter Changer v1.2.0 WebUI](webui-v1.2.0.jpg)
+
 ## Troubleshooting
 
 **The WebUI is not working**
