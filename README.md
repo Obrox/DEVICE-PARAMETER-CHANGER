@@ -1,4 +1,4 @@
-# Device Parameter Changer
+# 🟦 Device Parameter Changer
 
 <p align="center">
   <strong>Android root module · Device-parameter management · Integrated WebUI</strong>
@@ -8,6 +8,8 @@
   <a href="https://github.com/Obrox/DEVICE-PARAMETER-CHANGER/releases"><img src="https://img.shields.io/github/v/release/Obrox/DEVICE-PARAMETER-CHANGER?display_name=tag&style=for-the-badge" alt="Latest release" /></a>
   <a href="https://github.com/Obrox/DEVICE-PARAMETER-CHANGER"><img src="https://img.shields.io/badge/platform-Android-3DDC84?style=for-the-badge&logo=android&logoColor=white" alt="Android" /></a>
   <a href="https://github.com/Obrox/DEVICE-PARAMETER-CHANGER"><img src="https://img.shields.io/badge/root-KernelSU%20%7C%20APatch-blue?style=for-the-badge" alt="KernelSU and APatch" /></a>
+  <a href="https://github.com/Obrox/DEVICE-PARAMETER-CHANGER"><img src="https://img.shields.io/badge/WebUI-Integrated-8A2BE2?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Integrated WebUI" /></a>
+  <a href="https://github.com/Obrox/DEVICE-PARAMETER-CHANGER"><img src="https://img.shields.io/badge/Project-Open%20Source-orange?style=for-the-badge&logo=github&logoColor=white" alt="Open source project" /></a>
 </p>
 
 <p align="center">
@@ -20,13 +22,13 @@
 
 ---
 
-## Overview
+## 🌐 Overview
 
 **Device Parameter Changer (DPC)** is an Android root module for managing selected per-app SSAID settings and other device-parameter options through an integrated WebUI.
 
 The available controls depend on the installed build. Review the release notes before installing so you know which options are included in that version.
 
-## Features
+## ⚙️ Features
 
 | Component | Description |
 |---|---|
@@ -37,7 +39,7 @@ The available controls depend on the installed build. Review the release notes b
 | **Daemon** | v1.2.0 includes improvements to daemon scheduling and status handling. |
 
 
-## Compatibility
+## 📱 Compatibility
 
 | Requirement | Support |
 |---|---|
@@ -50,7 +52,7 @@ The installer can identify KernelSU, APatch and Magisk. The current WebUI relies
 
 **Before you begin:** The app you want to manage must have been opened at least once.
 
-## Download
+## 🚀 Download
 
 <p align="center">
   <a href="https://github.com/Obrox/DEVICE-PARAMETER-CHANGER/releases"><img src="https://img.shields.io/badge/Download-Releases-2ea44f?style=for-the-badge&logo=github" alt="Download from GitHub Releases" /></a>
@@ -60,7 +62,7 @@ Get the module ZIP from the **[GitHub Releases page](https://github.com/Obrox/DE
 
 **Note:** `Defence.sh` is a separate optional download and is not included in the v1.2.0 review ZIP. Review any separately distributed helper script before running it with root permission.
 
-## Installation
+## 📦 Installation
 
 1. Download the module ZIP from the appropriate release.
 2. Open KernelSU or a compatible APatch environment.
@@ -68,7 +70,7 @@ Get the module ZIP from the **[GitHub Releases page](https://github.com/Obrox/DE
 4. Reboot if your root manager asks you to.
 5. Open the Device Parameter Changer WebUI.
 
-## Getting started
+## ✨ Getting started
 
 1. Open the app you intend to manage at least once.
 2. Launch Device Parameter Changer's WebUI.
@@ -77,7 +79,7 @@ Get the module ZIP from the **[GitHub Releases page](https://github.com/Obrox/DE
 
 **No app is preselected by default.** Choose only apps and devices you are authorised to manage.
 
-## WebUI preview
+## 🖥️ WebUI preview
 
 <p align="center">
   <img src="webui-v1.2.0.jpg" alt="Device Parameter Changer v1.2.0 WebUI screenshot" width="800" />
@@ -85,11 +87,11 @@ Get the module ZIP from the **[GitHub Releases page](https://github.com/Obrox/DE
 
 <p align="center"><sub>Device Parameter Changer · v1.2.0 WebUI</sub></p>
 
-## Verification
+## 🔐 Verification
 
 Release assets may include a SHA-256 checksum manifest and a Sigstore signature bundle. When a signature bundle is provided, verify the signature **before** trusting the checksum manifest, then verify the downloaded files against that manifest.
 
-### Historical v1.0 release
+### 🗂️ Historical v1.0 release
 
 The v1.0 signature was created before the repository was renamed. Its signing identity therefore contains the former repository path.
 
@@ -117,7 +119,7 @@ For later releases, follow the signing identity and verification instructions pu
 
 Signature verification requires Cosign. Checksum verification alone does not prove who published the manifest. Do not install files if signature or checksum verification fails.
 
-## Troubleshooting
+## 🛠️ Troubleshooting
 
 <details>
   <summary><strong>The WebUI does not open</strong></summary>
@@ -135,20 +137,20 @@ Signature verification requires Cosign. Checksum verification alone does not pro
   - Available options can differ between module builds.
 </details>
 
-## Uninstallation
+## 🧹 Uninstallation
 
 Remove the module through your root manager and reboot if requested.
 
 Uninstalling the module does not necessarily restore earlier system or app settings. Back up important data before making changes.
 
-## Important information
+## ⚠️ Important information
 
 Changing device or app identifiers can affect sign-in sessions, app data, device recognition and service functionality. It may also conflict with app, platform or service policies.
 
 
 
 
-## Disclaimer
+## 🛡️ Disclaimer
 
 Device Parameter Changer is intended for educational, research and legitimate device-administration purposes only. Do not use it for fraud, identity misuse, unauthorised access, evading bans or restrictions, or violating applicable laws or service terms.
 
