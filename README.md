@@ -1,13 +1,13 @@
-# SSAID Changer
+# Device Parameter Changer
 
-A simple Android root module for managing per-app SSAID rotation. It supports scheduled rotation and manual actions through the WebUI.
+An Android root module for managing selected per-app SSAID settings through a WebUI. It includes manual actions and configurable scheduled operation.
 
 ## Features
 
-- Automatic rotation at a configurable interval.
+- Scheduled operation with a configurable interval.
 - Manual **Rotate now** action.
 - Add or remove apps from the target list.
-- Optional Android framework restart after scheduled rotations.
+- Optional Android framework restart after scheduled changes.
 - Module status and recent activity in the WebUI.
 
 ## Requirements
@@ -20,15 +20,17 @@ The installer can identify KernelSU, APatch and Magisk. However, the current Web
 
 ## Download
 
-Download the module ZIP from the [Releases page](https://github.com/Obrox/SSAID-CHANGER/releases).
+Download the module ZIP from the [Releases page](https://github.com/Obrox/DEVICE-PARAMETER-CHANGER/releases).
 
-`Defence.sh` is a separate optional download and is not included in the module ZIP.
+`Defence.sh` is a separate optional download and is not included in the module ZIP. Review any separately distributed helper script before running it with root permission.
 
 ## Verify release files
 
-The release includes a SHA-256 checksum manifest and a Sigstore signature bundle. Verify the signature **before** trusting the checksum file, then verify the downloaded release files against that manifest.
+Release assets may include a SHA-256 checksum manifest and a Sigstore signature bundle. Verify the signature **before** trusting the checksum file, then verify the downloaded release files against that manifest.
 
-Download these files from the same GitHub release into one folder:
+### Historical v1.0 release
+
+The v1.0 signature was created before the repository was renamed. Its signing identity therefore contains the former repository path. To verify the original v1.0 release, download these files from the [v1.0 release](https://github.com/Obrox/DEVICE-PARAMETER-CHANGER/releases/tag/v1.0) into one folder:
 
 - `ssaid-changer-v1.0.zip`
 - `Defence.sh`
@@ -46,13 +48,15 @@ cosign verify-blob SHA256SUMS.txt \
 sha256sum -c SHA256SUMS.txt
 ```
 
-The first command verifies that the manifest was signed by the expected GitHub Actions workflow identity. The second checks that the downloaded ZIP and script match the signed manifest. Do not install the files if either command reports a verification failure.
+The former repository path in the identity check is intentional: it matches the identity recorded in the historical v1.0 signature. Do not change it when verifying that original signature.
 
-Signature verification requires Cosign; checksum verification alone does not prove who published the manifest.
+For future releases, use the signing identity and verification instructions published for that specific release. Do not assume that the historical v1.0 identity applies to later releases.
+
+Signature verification requires Cosign; checksum verification alone does not prove who published the manifest. Do not install files if signature or checksum verification fails.
 
 ## Installation
 
-1. Download the module ZIP.
+1. Download the module ZIP from the appropriate release.
 2. Open KernelSU or APatch and install the ZIP as a module.
 3. Reboot if your root manager asks you to.
 4. Open the module's WebUI.
@@ -60,62 +64,40 @@ Signature verification requires Cosign; checksum verification alone does not pro
 ## Getting started
 
 1. Open the app you intend to manage at least once.
-2. Open SSAID Changer's WebUI.
+2. Open Device Parameter Changer's WebUI.
 3. Select an installed app and add it to the target list.
-4. Set your preferred rotation interval.
+4. Review the available settings.
 5. Save your settings.
 
 **No app is preselected by default.** Choose only apps and devices you are authorised to manage.
 
 ## Settings
 
-| Option | Default | Description |
-|---|---:|---|
-| Scheduled rotation | On | Turns automatic rotation on or off. |
-| Interval | 3600 seconds | Time between scheduled rotations (1 hour by default). |
-| Auto soft reboot | On | Requests a framework restart after scheduled rotation. |
-| Target apps | None | Select apps through the WebUI. |
+The available settings depend on the installed module build. Check the WebUI and the changelog for the exact options supported by that release; do not assume settings described for one version exist in another.
 
 ## WebUI
 
-The WebUI has four main sections:
-
-- **Status** – check whether the daemon is running and view the last rotation.
-- **Settings** – change the interval and automatic restart option.
-- **Target apps** – add or remove installed apps.
-- **Actions** – rotate now, start or stop the daemon, or request a soft reboot.
-
-A manual rotation may require a framework restart or device reboot before Android and the app pick up the new value.
-
-## Defence.sh
-
-`Defence.sh` is an optional helper distributed separately from the module. Review the script before running it with root permission. Depending on the device, a framework restart attempt may fall back to a full reboot.
+The WebUI provides module status, configuration and available manual actions. The current WebUI requires the KernelSU API or a compatible APatch WebUI implementation. Magisk is not supported by this WebUI.
 
 ## Troubleshooting
 
-**The app's ID does not seem to change**
-- Confirm that the selected package is correct.
-- Open the app at least once before adding it.
-- Check the module log for errors.
-- A restart may be needed before the app sees the new value.
-
-**The daemon is not running**
-- Make sure the module is enabled.
-- Check that scheduled rotation is turned on.
-- Try starting the daemon from the WebUI.
-
 **The WebUI is not working**
-- The current WebUI requires the KernelSU API or a compatible APatch WebUI implementation.
-- Magisk is not supported by this WebUI.
+- Confirm that the installed root manager supports the required KernelSU WebUI API.
+- The current WebUI is not supported on Magisk.
+- Check the module log for errors.
+
+**A setting does not appear**
+- Confirm that you installed the intended release.
+- Review that release's changelog and documentation; options can differ between versions.
 
 ## Uninstall
 
-Remove the module through your root manager and reboot if requested. Uninstalling the module does not restore earlier SSAID values.
+Remove the module through your root manager and reboot if requested. Uninstalling the module does not necessarily restore earlier system or app settings. Back up important data before making changes.
 
-## Note
+## Important note
 
-Changing an app's SSAID can affect sign-in sessions, app data and device recognition. It may also conflict with app or service policies. Use the module only on devices and apps you are authorised to manage. Back up important data before testing.
+Changing device or app identifiers can affect sign-in sessions, app data, device recognition and service functionality. It may also conflict with app, platform or service policies. Use the module only on devices and apps you are authorised to manage. Back up important data before testing.
 
 ---
 
-**OBROX** · [GitHub Repository](https://github.com/Obrox/SSAID-CHANGER) · [Releases](https://github.com/Obrox/SSAID-CHANGER/releases)
+**OBROX** · [GitHub Repository](https://github.com/Obrox/DEVICE-PARAMETER-CHANGER) · [Releases](https://github.com/Obrox/DEVICE-PARAMETER-CHANGER/releases)
