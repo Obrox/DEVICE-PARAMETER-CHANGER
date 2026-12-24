@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       release_tag:
-        description: Existing release tag
+        description: "v1.0 only: repairs the historical v1.0 assets"
         required: true
         default: v1.0
 
@@ -15,15 +15,27 @@ jobs:
   repair:
     runs-on: ubuntu-latest
     steps:
+      - name: Restrict this legacy repair to v1.0
+        env:
+          RELEASE_TAG: ${{ inputs.release_tag }}
+        run: |
+          set -eu
+          if [ "$RELEASE_TAG" != "v1.0" ]; then
+            echo "::error::This legacy repair workflow is restricted to v1.0. Do not use it for v1.2.0 or later."
+            exit 1
+          fi
+
       - name: Check out repository
         uses: actions/checkout@v4
 
-      - name: Download current release assets
+      - name: Download current v1.0 release assets
         env:
           GH_TOKEN: ${{ github.token }}
+          RELEASE_TAG: ${{ inputs.release_tag }}
         run: |
+          set -eu
           mkdir -p work
-          gh release download "${{ inputs.release_tag }}" \
+          gh release download "$RELEASE_TAG" \
             --repo "${{ github.repository }}" \
             --pattern "ssaid-changer-v1.0.zip" \
             --pattern "Defence.sh" \
@@ -42,7 +54,6 @@ jobs:
             exit 1
           fi
 
-          # Match the filename field by basename; tolerate paths and CRLF endings.
           awk '
             {
               name = $NF
@@ -56,7 +67,7 @@ jobs:
             }
             END {
               if (removed == 0) {
-                print "::error::No customize.sh entry found. Manifest contents follow:" > "/dev/stderr"
+                print "::error::No customize.sh entry found" > "/dev/stderr"
                 exit 42
               }
             }
@@ -75,24 +86,27 @@ jobs:
           chmod 0644 "$MANIFEST"
           (cd work/unpacked && zip -qr ../ssaid-changer-v1.0.zip .)
 
-      - name: Rebuild SHA-256 release manifest
+      - name: Rebuild v1.0 SHA-256 release manifest
         run: |
           set -eu
           {
-            echo "# SHA-256 checksums for SSAID Changer release assets"
+            echo "# SHA-256 checksums for SSAID Changer v1.0 release assets"
             echo
             sha256sum work/ssaid-changer-v1.0.zip work/Defence.sh
           } > work/SHA256SUMS.txt
 
-      - name: Replace release ZIP and checksum manifest
+      - name: Replace only the historical v1.0 ZIP and checksum manifest
         env:
           GH_TOKEN: ${{ github.token }}
+          RELEASE_TAG: ${{ inputs.release_tag }}
         run: |
-          gh release upload "${{ inputs.release_tag }}" \
+          set -eu
+          test "$RELEASE_TAG" = "v1.0"
+          gh release upload "$RELEASE_TAG" \
             work/ssaid-changer-v1.0.zip work/SHA256SUMS.txt \
             --repo "${{ github.repository }}" --clobber
 
       - name: Report new ZIP digest
         run: |
           sha256sum work/ssaid-changer-v1.0.zip
-          echo "The checksum manifest has been refreshed. Run the existing Sign release checksums workflow next to create a new Sigstore bundle."
+          echo "The v1.0 checksum manifest has been refreshed. Run Sign release checksums for v1.0 to refresh its signature bundle."
